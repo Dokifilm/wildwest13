@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dokifilm.github.io/wildwest13/sitemap.xml
