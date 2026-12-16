@@ -1,0 +1,40 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMEmpire Records · Zenei letöltések</title><style>body{background:linear-gradient(140deg,#472e21,#15110f);min-height:100vh;color:#f5dcb6;font:16px/1.5 system-ui;margin:auto;max-width:980px;padding:5vw}a{color:#ffd69c}h1{font: bold clamp(28px,5vw,55px) Georgia}button{cursor:pointer}</style><a href="./#dalunk">← Dalunk</a><h1>Thirteen Days in the Wild West</h1><style>#downloads .ww-download-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}#downloads .ww-download-item{border:1px solid #977655;color:#ffe4bf;background:#39261d;border-radius:6px;padding:12px;font:600 14px/1.45 system-ui;text-decoration:none;text-align:left}#downloads .ww-download-item:hover{background:#754735}#downloads summary{color:#ffdcab;font-weight:600;cursor:pointer;padding:16px 0}#downloads[open]{margin-bottom:20px}</style><details open id="downloads"><summary>Zenei letöltések · MP3, WAV, ZIP</summary><div class="ww-download-grid"><a class="ww-download-item" download="WildWest13-full.mp3" href="audio/full.mp3">↓ Teljes dal · MP3</a><a class="ww-download-item" download="WildWest13-music.mp3" href="audio/music.mp3">↓ Csak zene · MP3</a><a class="ww-download-item" download="WildWest13-voice.mp3" href="audio/voice.mp3">↓ Csak ének · MP3</a><a class="ww-download-item" download="WildWest13-lead.mp3" href="audio/lead.mp3">↓ Csak főének · MP3</a><a class="ww-download-item" download="WildWest13-guitar.mp3" href="audio/guitar.mp3">↓ Csak gitár · MP3</a><a class="ww-download-item" download="WildWest13-noguitar.mp3" href="audio/noguitar.mp3">↓ Gitár nélkül · MP3</a><a class="ww-download-item" download="WildWest13-practice.mp3" href="audio/practice.mp3">↓ Ének és gitár nélkül · MP3</a><a class="ww-download-item" download="WildWest13-rhythm.mp3" href="audio/rhythm.mp3">↓ Dob és basszus · MP3</a></div><h3 style="margin-top:24px;color:#ffdcab">SMEmpire Records · Studio Edition</h3><p data-hu="A gyakorlócsomagban WAV, MP3 és kétnyelvű dalszöveg található. A 12 külön WAV-sávhoz töltsd le mindkét stúdiócsomagot." data-en="The practice pack includes WAV, MP3 and lyrics in both languages. Download both studio packs for all 12 WAV stems.">A gyakorlócsomagban WAV, MP3 és kétnyelvű dalszöveg található. A 12 külön WAV-sávhoz töltsd le mindkét stúdiócsomagot.</p><div class="ww-download-grid"><button type="button" class="ww-download-item" data-pack="master"><span data-hu="↓ Teljes dal · WAV · 63 MB" data-en="↓ Full song · WAV · 63 MB">↓ Teljes dal · WAV · 63 MB</span><small aria-live="polite"></small></button><button type="button" class="ww-download-item" data-pack="levi"><span data-hu="↓ Dalok, szövegek és gyakorlóalapok · ZIP · 400 MB" data-en="↓ Songs, lyrics and practice tracks · ZIP · 400 MB">↓ Dalok, szövegek és gyakorlóalapok · ZIP · 400 MB</span><small aria-live="polite"></small></button><button type="button" class="ww-download-item" data-pack="studio1"><span data-hu="↓ Stúdiósávok 1–6 · ZIP · 207 MB" data-en="↓ Studio tracks 1–6 · ZIP · 207 MB">↓ Stúdiósávok 1–6 · ZIP · 207 MB</span><small aria-live="polite"></small></button><button type="button" class="ww-download-item" data-pack="studio2"><span data-hu="↓ Stúdiósávok 7–12 · ZIP · 13 MB" data-en="↓ Studio tracks 7–12 · ZIP · 13 MB">↓ Stúdiósávok 7–12 · ZIP · 13 MB</span><small aria-live="polite"></small></button></div><p><a download href="letoltesek/WildWest13-HU.pdf">Magyar dalszöveg · PDF</a>　<a download href="letoltesek/WildWest13-EN.pdf">English lyrics · PDF</a></p></details><style>#downloads [data-pack]{flex-direction:column;align-items:flex-start;text-align:left;justify-content:center;gap:4px}#downloads [data-pack] small{color:#92efbd}#downloads [data-pack]:disabled{cursor:progress}</style>
+<script>
+(()=>{
+const packs=[["master","Thirteen-Days-in-the-Wild-West.wav",62897658,"Teljes dal","Full song"],["levi","WildWest13-Levi.zip",400422196,"Dalok, szövegek és gyakorlóalapok","Songs, lyrics and practice tracks"],["studio1","WildWest13-savok-1.zip",206927758,"Stúdiósávok 1–6","Studio tracks 1–6"],["studio2","WildWest13-savok-2.zip",12521562,"Stúdiósávok 7–12","Studio tracks 7–12"]];
+for(const b of document.querySelectorAll('button[data-pack]'))b.onclick=async()=>{
+ const [key,name,total]=packs.find(p=>p[0]===b.dataset.pack),size=7500000;
+ const hu=()=>document.documentElement.lang!=='en',hint=b.querySelector('small');
+ b.disabled=true;hint.textContent='0%';
+ let writer=null;
+ try{
+ if(window.showSaveFilePicker){
+  try{const file=await window.showSaveFilePicker({suggestedName:name});writer=await file.createWritable()}
+  catch(e){if(e.name==='AbortError'){hint.textContent='';return}}
+ }
+ const parts=[];
+ for(let i=0;i*size<total;i++){
+  let data;
+  for(let tries=0;tries<3;tries++){
+   try{
+    const r=await fetch('studio/'+key+i+'.part',{cache:tries?'reload':'default'});
+    if(!r.ok)throw Error();
+    data=await r.blob();
+    if(data.size!==Math.min(total-size*i,size))throw Error();
+    break;
+   }catch(e){if(tries===2)throw e;await new Promise(ok=>setTimeout(ok,800*(tries+1)))}
+  }
+  if(writer)await writer.write(data);else parts.push(data);
+  hint.textContent=Math.floor(100*Math.min(total,(i+1)*size)/total)+'%';
+ }
+ if(writer)await writer.close();
+ else{
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob(parts,{type:key==='master'?'audio/wav':'application/zip'}));
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
+ }
+ hint.textContent=hu()?'100% · Kész':'100% · Ready';
+ }catch(e){if(writer)await writer.abort().catch(()=>{});hint.textContent=hu()?'Megszakadt · Próbáld újra':'Interrupted · Retry'}
+ finally{b.disabled=false}
+};
+})();
+</script></html>
